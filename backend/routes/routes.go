@@ -1,0 +1,11 @@
+package routes
+
+import (
+	"github.com/gin-gonic/gin"
+	"github.com/TwoKrayyz/krayyzchat/routes/route"
+)
+
+func Routes(router *gin.Engine) {
+	routePath := "../frontend/public/"
+	router.GET("/", route.Index(routePath))
+}
