@@ -8,4 +8,5 @@ import (
 func Routes(router *gin.Engine) {
 	routePath := "../frontend/public/"
 	router.GET("/", route.Index(routePath))
+	router.GET("/signup", route.Signup(routePath))
 }

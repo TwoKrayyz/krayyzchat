@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>KrayyzChat</title>
+    </head>
+    <body>
+        <nav>
+            <h1>Signup Page</h1>
+            <ul>
+                <a href="/"><li>Home</li></a>
+            </ul>
+        </nav>
+        <form id="signupForm">
+            <label for="username">Username:</label><br />
+            <input
+                type="text"
+                name="username"
+                id="username"
+                required
+            />
+            <br />
+            <label for="password">Password:</label><br />
+            <input
+                type="text"
+                name="password"
+                id="password"
+                required
+            />
+            <br />
+            <input
+                type="submit"
+                name="submit"
+            />
+        </form>
+        <script type="module" src="/public/scripts/signup.js"></script>
+    </body>
+</html>
