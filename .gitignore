@@ -1,1 +1,2 @@
-backend/env/server/server.env
+backend/env/serverenv/server.env
+backend/env/databaseenv/database.env

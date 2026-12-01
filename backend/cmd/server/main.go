@@ -4,10 +4,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/TwoKrayyz/krayyzchat/routes"
 	"github.com/TwoKrayyz/krayyzchat/handlers"
-	"github.com/TwoKrayyz/krayyzchat/env/server"
+	"github.com/TwoKrayyz/krayyzchat/env/serverenv"
 )
 
 func main() {
+	serverenv.Load()
+
 	gin.SetMode(gin.DebugMode)
 
 	router := gin.New()
@@ -19,5 +21,5 @@ func main() {
 
 	router.Static("/public", "../frontend/public")
 
-	router.Run(server.Port())
+	router.Run(serverenv.Port())
 }
