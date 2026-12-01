@@ -2,13 +2,12 @@ package database
 
 import (
 	"fmt"
-	"log"
 	"database/sql"
 	_ "github.com/lib/pq"
 	"github.com/TwoKrayyz/krayyzchat/env/databaseenv"
 )
 
-func Database() *sql.DB {
+func Database() (*sql.DB, error) {
 	databaseenv.Load()
 
 	connection := fmt.Sprintf(
@@ -23,13 +22,13 @@ func Database() *sql.DB {
 
 	db, err := sql.Open(databaseenv.Driver(), connection)
 	if err != nil {
-		log.Fatal("Trouble with database connection:", err)
+		return nil, err
 	}
-	defer db.Close()
 
 	if err := db.Ping(); err != nil {
-		log.Fatal("Something wrong with db ping:", err)
+		db.Close()
+		return nil, err
 	}
 
-	return db
+	return db, nil
 }

@@ -4,8 +4,11 @@ async function signupHandler(event) {
     event.preventDefault();
 
     const signupData = new FormData(signupForm);
+    const displayName = signupData.get("displayName");
     const username = signupData.get("username");
+    const email = signupData.get("email");
     const password = signupData.get("password");
+    const dateOfBirth = signupData.get("dateOfBirth");
 
     const signupPayload = {
         method: "POST",
@@ -13,8 +16,11 @@ async function signupHandler(event) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
+            displayName: displayName,
             username: username,
-            password: password
+            email: email,
+            password: password,
+            dateOfBirth: dateOfBirth
         })
     };
 
