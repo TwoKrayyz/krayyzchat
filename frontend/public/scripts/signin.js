@@ -20,7 +20,7 @@ async function signinHandler(event) {
 
     fetch("/signin", signinPayload)
         .then(response => response.json())
-        .data(data => console.log(data))
+        .then(data => console.log(data))
         .catch(err => console.error(err));
 }
 

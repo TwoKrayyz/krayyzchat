@@ -7,4 +7,5 @@ import (
 
 func Handlers(router *gin.Engine) {
 	router.POST("/signup", handler.Signup)
+	router.POST("/signin", handler.Signin)
 }
