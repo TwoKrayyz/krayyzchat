@@ -1,2 +1,3 @@
 backend/env/serverenv/server.env
 backend/env/databaseenv/database.env
+backend/env/sessionsenv/sessions.env

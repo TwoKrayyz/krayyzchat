@@ -20,7 +20,14 @@ async function signinHandler(event) {
 
     fetch("/signin", signinPayload)
         .then(response => response.json())
-        .then(data => console.log(data))
+        .then(data => {
+            console.log(data)
+
+            if (data.redirect) {
+                window.location.href = data.redirect;
+                return;
+            }
+        })
         .catch(err => console.error(err));
 }
 
