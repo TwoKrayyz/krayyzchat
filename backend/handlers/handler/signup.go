@@ -12,11 +12,11 @@ import (
 
 func Signup(c *gin.Context) {
 	type SignupForm struct {
-		DisplayName	string	`form:"displayName" binding:"required"`
-		Username	string	`form:"username" binding:"required"`
-		Email		string	`form:"email" binding:"required"`
-		Password	string	`form:"password" binding:"required"`
-		DateOfBirth	string	`form:"dateOfBirth" binding:"required"`
+		DisplayName	string	`json:"displayName" binding:"required"`
+		Username	string	`json:"username" binding:"required"`
+		Email		string	`json:"email" binding:"required"`
+		Password	string	`json:"password" binding:"required"`
+		DateOfBirth	string	`json:"dateOfBirth" binding:"required"`
 	}
 
 	var signupData SignupForm

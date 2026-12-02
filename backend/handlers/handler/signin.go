@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"log"
 	"net/http"
 	"database/sql"
 	"github.com/gin-gonic/gin"
@@ -12,14 +11,15 @@ import (
 
 func Signin(c *gin.Context) {
 	type SigninForm struct {
-		Username	string	`form:"username" binding:"required"`
-		Password	string	`form:"password" binding:"required"`
+		Username	string	`json:"username" binding:"required"`
+		Password	string	`json:"password" binding:"required"`
 	}
 	
 	var signinData SigninForm
 
 	if err := c.ShouldBind(&signinData); err != nil {
-		log.Fatal("Error bidning signinData:", err)
+		c.JSON(http.StatusBadRequest, gin.H{"Error binding signinData": err})
+		return
 	}
 
 	username := signinData.Username
@@ -30,7 +30,8 @@ func Signin(c *gin.Context) {
 
 	db, err := database.Database()
 	if err != nil {
-		log.Fatal("Error connecting to database with sigin:", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"Error connecting to database with sigin": err})
+		return
 	}
 
 	result := db.QueryRow("SELECT id, username, password_hash FROM users WHERE username = $1", username).Scan(&dbUserID, &dbUsername, &dbPasswordHash)
@@ -42,19 +43,24 @@ func Signin(c *gin.Context) {
 				session := sessions.Default(c)
 				session.Set("user_id", dbUserID)
 				if err := session.Save(); err != nil {
-					log.Fatal("Somethin's wrong with signin session save:", err)
+					c.JSON(http.StatusInternalServerError, gin.H{"Something's wrong with session save in signin": err})
+					return
 				}
 
-				c.JSON(http.StatusFound, gin.H{"message": "User signed in!"})
+				c.JSON(http.StatusOK, gin.H{"redirect": "/me"})
+				return
 			} else {
-				c.JSON(http.StatusNotFound, gin.H{"message": "Username or password is incorrect"})
+				c.JSON(http.StatusUnauthorized, gin.H{"message": "Username or password is incorrect"})
+				return
 			}
 		}
 		case sql.ErrNoRows: {
-			c.JSON(http.StatusNotFound, gin.H{"message": "User needs to sign up"})
+			c.JSON(http.StatusUnauthorized, gin.H{"message": "User needs to sign up"})
+			return
 		}
 		default: {
-			log.Fatal(result)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": result})
+			return
 		}
 	}
 }
