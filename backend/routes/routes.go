@@ -2,6 +2,7 @@ package routes
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/TwoKrayyz/krayyzchat/api/v1"
 	"github.com/TwoKrayyz/krayyzchat/middleware"
 	"github.com/TwoKrayyz/krayyzchat/routes/route"
 )
@@ -17,5 +18,11 @@ func Routes(router *gin.Engine) {
 	auth.Use(middleware.Auth)
 	{
 		auth.GET("/me", route.Me(routePath))
+	}
+
+	v1Group := router.Group("/api/v1/")
+	v1Group.Use(middleware.Auth)
+	{
+		v1Group.GET("/me", v1.Me)
 	}
 }
