@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
+	"github.com/gin-contrib/sessions"
 	"github.com/TwoKrayyz/krayyzchat/database"
 )
 
@@ -25,18 +26,25 @@ func Signin(c *gin.Context) {
 	password := signinData.Password
 	var dbUsername string
 	var dbPasswordHash string
+	var dbUserID string
 
 	db, err := database.Database()
 	if err != nil {
 		log.Fatal("Error connecting to database with sigin:", err)
 	}
 
-	result := db.QueryRow("SELECT username, password_hash FROM users WHERE username = $1", username).Scan(&dbUsername, &dbPasswordHash)
+	result := db.QueryRow("SELECT id, username, password_hash FROM users WHERE username = $1", username).Scan(&dbUserID, &dbUsername, &dbPasswordHash)
 
 	switch result {
 		case nil: {
 			err := bcrypt.CompareHashAndPassword([]byte(dbPasswordHash), []byte(password))
 			if err == nil {
+				session := sessions.Default(c)
+				session.Set("user_id", dbUserID)
+				if err := session.Save(); err != nil {
+					log.Fatal("Somethin's wrong with signin session save:", err)
+				}
+
 				c.JSON(http.StatusFound, gin.H{"message": "User signed in!"})
 			} else {
 				c.JSON(http.StatusNotFound, gin.H{"message": "Username or password is incorrect"})
