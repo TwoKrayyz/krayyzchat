@@ -1,3 +1,3 @@
-backend/env/serverenv/server.env
-backend/env/databaseenv/database.env
-backend/env/sessionsenv/sessions.env
+backend/internal/config/database/database.env
+backend/internal/config/session/session.env
+backend/internal/config/server/server.env

@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+body { background-color: #2196F3; }
+
+nav {
+    border: 2px solid black;
+    border-radius: 30px;
+    margin: 20px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#launchpad {
+    background-color: black;
+    border-style: none;
+    border-radius: 10px;
+    margin: 5px;
+    padding: 5px;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+}
